@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎯 패턴 로또 추첨기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>🎯 패턴 로또 추첨기</h1>
+      <p class="sub">역대 당첨번호 패턴을 학습해서, 말도 안 되는 조합과 이미 나온 조합을 빼고 추천합니다.</p>
+    </header>
+
+    <section id="status" class="card status">
+      <span class="dot" id="dot"></span>
+      <span id="statusText">역대 당첨번호 불러오는 중…</span>
+    </section>
+
+    <section class="card controls">
+      <label class="games">
+        뽑을 게임 수
+        <select id="gameCount">
+          <option value="1">1게임</option>
+          <option value="5" selected>5게임</option>
+          <option value="10">10게임</option>
+        </select>
+      </label>
+      <button id="genBtn" disabled>번호 뽑기 🎲</button>
+      <button id="reloadBtn" class="ghost" title="최신 회차 다시 불러오기">↻ 데이터 새로고침</button>
+    </section>
+
+    <section id="results" class="results"></section>
+
+    <section class="card analysis" id="analysisCard" hidden>
+      <h2>📊 역대 당첨번호 패턴 분석</h2>
+      <div id="analysis" class="analysis-grid"></div>
+      <details class="rules">
+        <summary>추천 규칙 (어떻게 거르나요?)</summary>
+        <ul id="ruleList"></ul>
+      </details>
+    </section>
+
+    <footer>
+      <p>데이터: 동행복권 역대 당첨번호 (GitHub 미러) · <span id="dataMeta"></span></p>
+      <p class="disclaimer">※ 로또는 매 회차가 독립 시행입니다. 과거 패턴이 미래 당첨을 보장하지 않습니다. 재미로만 사용하세요.</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
